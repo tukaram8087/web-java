@@ -87,3 +87,13 @@
 2026-12-07 15:40:01.015: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-12-07 15:40:01.015: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-12-07 16:25:08.648: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-08 09:07:53.458: [INFO] CurrentProfilePath: C:\Users\PGCP-AC.STUDENTSDC\Desktop\Tukaram Chate 210\Web Java\day 2\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-08 09:07:53.458: [INFO] Profiles total count: 1
+2026-12-08 09:07:53.458: [INFO] Profile: name=Profile 1 path=C:\Users\PGCP-AC.STUDENTSDC\Desktop\Tukaram Chate 210\Web Java\day 2\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-07T14:18:38.551Z
+2026-12-08 09:07:53.458: [INFO] LastUsedProfileDir: C:\Users\PGCP-AC.STUDENTSDC\Desktop\Tukaram Chate 210\Web Java\day 2\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-12-08 09:07:53.458: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\Users\PGCP-AC.STUDENTSDC\Desktop\Tukaram Chate 210\Web Java\day 2\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=2026-12-07T14:18:38.551Z
+2026-12-08 09:07:53.458: [INFO] OnDoneLoading sync enabled: 0
+2026-12-08 09:07:53.458: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-08 09:07:53.458: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-08 09:07:53.458: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-08 12:04:44.146: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
