@@ -136,7 +136,7 @@
              Note: The pattern used is equivalent to using pattern="common" -->
         <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs" pattern="%h %l %u %t &quot;%r&quot; %s %b" prefix="localhost_access_log" suffix=".txt"/>
 
-      <Context docBase="C:\Users\PGCP-AC.STUDENTSDC\Desktop\Tukaram Chate 210\Web Java\day 2\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ROOT" path="" reloadable="false"/><Context docBase="C:\Users\PGCP-AC.STUDENTSDC\Desktop\Tukaram Chate 210\Web Java\day 2\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ThirdWebProject" path="/ThirdWebProject" reloadable="true" source="org.eclipse.jst.jee.server:ThirdWebProject"/></Host>
+      <Context docBase="C:\Users\PGCP-AC.STUDENTSDC\Desktop\Tukaram Chate 210\Web Java\day 2\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ROOT" path="" reloadable="false"/><Context docBase="C:\Users\PGCP-AC.STUDENTSDC\Desktop\Tukaram Chate 210\Web Java\day 2\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\ThirdWebProject" path="/ThirdWebProject" reloadable="true" source="org.eclipse.jst.jee.server:ThirdWebProject"/><Context docBase="C:\Users\PGCP-AC.STUDENTSDC\Desktop\Tukaram Chate 210\Web Java\day 2\.metadata\.plugins\org.eclipse.wst.server.core\tmp0\wtpwebapps\Authenticate" path="/Authenticate" reloadable="true" source="org.eclipse.jst.jee.server:Authenticate"/></Host>
     </Engine>
   </Service>
 </Server>

@@ -15,12 +15,12 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/Products")
 public class Products extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 	Connection connection = null;
-	PreparedStatement psProducts = null;
 
 	@Override
 	public void init(ServletConfig config) throws ServletException {
@@ -28,7 +28,6 @@ public class Products extends HttpServlet {
 		try {
 			ServletContext application = getServletContext();
 			connection = (Connection) application.getAttribute("globalConnection");
-
 			if (connection == null) {
 				String driver = application.getInitParameter("driverClass");
 				String url = application.getInitParameter("url");
@@ -39,68 +38,71 @@ public class Products extends HttpServlet {
 				connection = DriverManager.getConnection(url, dbUser, dbPwd);
 				application.setAttribute("globalConnection", connection);
 			}
-
-			psProducts = connection.prepareStatement("select * from products where categoryId=?");
 		} catch (ClassNotFoundException | SQLException e) {
 			e.printStackTrace();
-			throw new ServletException("Failed to initialize the servlet");
+			throw new ServletException("Failed to initialize Products servlet", e);
 		}
 	}
 
 	@Override
-	public void destroy() {
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		HttpSession session = request.getSession(false);
+		if (session == null || session.getAttribute("userName") == null) {
+			response.sendRedirect("index.html");
+			return;
+		}
+
+		String tmp = request.getParameter("categoryId");
+		if (tmp == null || tmp.isBlank()) {
+			response.sendRedirect("Category");
+			return;
+		}
+
+		int categoryId;
 		try {
-			if (psProducts != null)
-				psProducts.close();
+			categoryId = Integer.parseInt(tmp);
+		} catch (NumberFormatException e) {
+			response.sendRedirect("Category");
+			return;
+		}
+
+		try (PreparedStatement psProducts = connection.prepareStatement("select * from products where categoryId=?")) {
+			psProducts.setInt(1, categoryId);
+
+			try (ResultSet result = psProducts.executeQuery()) {
+				PrintWriter out = response.getWriter();
+				out.println("<html>");
+				out.println("<body>");
+				out.println("Welcome <b>" + session.getAttribute("userName")
+						+ "</b> | <a href='Category'>Categories</a> | <a href='ListCart'>View Cart</a> | <a href='Logout'>Logout</a><br/><br/>");
+				out.println("<table border='1'>");
+				out.println("<tr>");
+				out.println("<td>Name</td>");
+				out.println("<td>Desc</td>");
+				out.println("<td>Price</td>");
+				out.println("<td>Image</td>");
+				out.println("<td>Action</td>");
+				out.println("</tr>");
+				while (result.next()) {
+					int prodId = result.getInt(2);
+					float price = result.getFloat(5);
+					out.println("<tr>");
+					out.println("<td>" + result.getString(3) + "</td>");
+					out.println("<td>" + result.getString(4) + "</td>");
+					out.println("<td>" + price + "</td>");
+					out.println("<td><img src='Images/" + result.getString(6) + "' height='60px' width='60px'/></td>");
+					out.println("<td><a href='AddCart?categoryId=" + categoryId + "&productId=" + prodId + "&price="
+							+ price + "'>Add to Cart</a></td>");
+					out.println("</tr>");
+				}
+				out.println("</table>");
+				out.println("</body>");
+				out.println("</html>");
+			}
 		} catch (SQLException e) {
 			e.printStackTrace();
-		}
-	}
-
-	@Override
-	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		ResultSet result = null;
-		try {
-			String tmp = request.getParameter("categoryId");
-			if (tmp == null || tmp.isBlank()) {
-				response.sendRedirect("Category");
-				return;
-			}
-
-			int categoryId = Integer.parseInt(tmp);
-			psProducts.setInt(1, categoryId);
-			result = psProducts.executeQuery();
-
-			PrintWriter out = response.getWriter();
-			out.println("<html>");
-			out.println("<body>");
-			out.println("<table border='1'>");
-			out.println("<tr>");
-			out.println("<td>Name</td>");
-			out.println("<td>Desc</td>");
-			out.println("<td>Price</td>");
-			out.println("<td>Image</td>");
-			out.println("</tr>");
-			while (result.next()) {
-				out.println("<tr>");
-				out.println("<td>" + result.getString(3) + "</td>");
-				out.println("<td>" + result.getString(4) + "</td>");
-				out.println("<td>" + result.getString(5) + "</td>");
-				out.println("<td><img src='Images/" + result.getString(6) + "' height='60px' width='60px'/></td>");
-				out.println("</tr>");
-			}
-			out.println("</table>");
-			out.println("</body>");
-			out.println("</html>");
-		} catch (Exception e) {
-			e.printStackTrace();
-		} finally {
-			try {
-				if (result != null)
-					result.close();
-			} catch (SQLException e) {
-				e.printStackTrace();
-			}
+			throw new ServletException("Error loading products", e);
 		}
 	}
 }
