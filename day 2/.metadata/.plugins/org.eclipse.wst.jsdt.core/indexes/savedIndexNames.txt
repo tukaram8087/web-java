@@ -1,7 +1,1 @@
 INDEX VERSION 1.4+C:\Users\PGCP-AC.STUDENTSDC\Desktop\Tukaram Chate 210\Web Java\day 2\.metadata\.plugins\org.eclipse.wst.jsdt.core\indexes
-2816970569.index
-2074752815.index
-3932590800.index
-976602870.index
-3222616007.index
-4282884623.index
