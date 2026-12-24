@@ -1,0 +1,5 @@
+org\bits\web\assignment7\spring\beans\Users.class
+org\bits\web\assignment7\spring\beans\FacebookAccount.class
+org\bits\web\assignment7\spring\beans\Account.class
+org\bits\web\assignment7\spring\App.class
+org\bits\web\assignment7\spring\config\AppConfigurator.class
